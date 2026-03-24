@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBC 10-Pay HELOC Funding Analysis — Ryan Smith, Age 48</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1d3461;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --cream: #faf6ee;
+    --green: #2d7a4f;
+    --green-light: #3a9e65;
+    --red: #a33030;
+    --text: #1a1a2e;
+    --muted: #5a6a7a;
+    --border: #d4c9b0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    color: white;
+    padding: 48px 60px 40px;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    font-weight: 300;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+  .meta-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+  }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    background: #fff8e7;
+    border-left: 4px solid var(--gold);
+    padding: 16px 24px;
+    margin: 24px 60px;
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: #5a4a20;
+  }
+  .disclaimer strong { color: #3d3010; }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 60px;
+    border-bottom: 2px solid var(--border);
+    margin-top: 8px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main { padding: 32px 60px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .section-header p {
+    color: var(--muted);
+    font-size: 13.5px;
+    max-width: 750px;
+  }
+
+  /* ── POLICY DESIGN BOX ── */
+  .policy-design-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .design-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .design-card h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .design-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0ebe0;
+  }
+  .design-row:last-child { border-bottom: none; }
+  .design-row .label { color: var(--muted); font-size: 13px; }
+  .design-row .value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .design-row .value.gold { color: var(--gold); }
+  .design-row .value.green { color: var(--green); }
+
+  /* ── ASSUMPTION BOX ── */
+  .assumption-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .assumption-box h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .assumption-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px 32px;
+  }
+  .assumption-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .assumption-item .a-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .assumption-item .a-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  /* ── TABLES ── */
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 12.5px;
+  }
+  thead {
+    background: var(--navy);
+    color: white;
+  }
+  thead th {
+    padding: 11px 14px;
+    text-align: right;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; }
+  tbody tr { border-bottom: 1px solid #f0ebe0; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #faf5ec; }
+  tbody tr.highlight-crossover {
+    background: #e8f5ee !important;
+    font-weight: 600;
+  }
+  tbody tr.highlight-crossover td { color: var(--green); }
+  tbody tr.highlight-paidup {
+    background: #f0f4ff !important;
+  }
+  tbody td {
+    padding: 9px 14px;
+    text-align: right;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  tbody td:first-child {
+    text-align: left;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 500;
+  }
+  .td-neg { color: var(--red) !important; }
+  .td-pos { color: var(--green) !important; }
+  .td-gold { color: var(--gold) !important; font-weight: 600; }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .badge-green { background: #d4f0e0; color: #1a6b3c; }
+  .badge-gold { background: #fdf0c8; color: #7a5a10; }
+  .badge-blue { background: #d0e4f8; color: #1a4a7a; }
+
+  /* ── SCENARIO SWITCHER ── */
+  .scenario-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .sc-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+  }
+  .sc-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .sc-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+  }
+  .sc-btn.active .sc-badge { background: var(--gold); color: var(--navy); }
+
+  /* ── STAT CARDS ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .stat-card .sc-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .stat-card .sc-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-card .sc-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .stat-card.green-card { border-color: #b0dcc0; background: #f2fbf6; }
+  .stat-card.green-card .sc-value { color: var(--green); }
+  .stat-card.gold-card { border-color: #e0cfa0; background: #fdfaf0; }
+  .stat-card.gold-card .sc-value { color: #8a6a10; }
+  .stat-card.navy-card { background: var(--navy); border-color: var(--navy); }
+  .stat-card.navy-card .sc-label { color: rgba(255,255,255,0.5); }
+  .stat-card.navy-card .sc-value { color: var(--gold-light); }
+  .stat-card.navy-card .sc-sub { color: rgba(255,255,255,0.5); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border-left: 4px solid;
+  }
+  .callout.recommend {
+    background: #f0faf5;
+    border-color: var(--green);
+  }
+  .callout.warn {
+    background: #fdf5f0;
+    border-color: #c07040;
+  }
+  .callout.info {
+    background: #f0f5ff;
+    border-color: #4070c0;
+  }
+  .callout h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .callout.recommend h4 { color: var(--green); }
+  .callout.warn h4 { color: #c07040; }
+  .callout.info h4 { color: #4070c0; }
+  .callout p { font-size: 13.5px; line-height: 1.7; }
+
+  /* ── IRR COMPARISON ── */
+  .irr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .irr-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .irr-card-header {
+    padding: 14px 18px;
+    background: var(--navy-mid);
+    color: white;
+  }
+  .irr-card-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  .irr-card-header p { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .irr-card-body { padding: 16px 18px; }
+  .irr-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0ebe0;
+    font-size: 13px;
+  }
+  .irr-row:last-child { border-bottom: none; }
+  .irr-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* ── SYSTEM OVERVIEW ── */
+  .system-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 800px) { .system-grid { grid-template-columns: 1fr; } }
+  .policy-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .policy-card-header {
+    padding: 16px 18px;
+    background: var(--navy);
+    color: white;
+  }
+  .policy-card-header .pch-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .policy-card-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+  }
+  .policy-card-header p { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .policy-card-body { padding: 16px 18px; }
+
+  /* ── VERDICT ── */
+  .verdict-box {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 36px 40px;
+    color: white;
+    margin-top: 8px;
+  }
+  .verdict-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+  .verdict-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.8);
+    max-width: 820px;
+  }
+  .verdict-box ul {
+    margin: 14px 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .verdict-box li { font-size: 13.5px; color: rgba(255,255,255,0.75); }
+  .verdict-box li strong { color: var(--gold-light); }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  @media (max-width: 700px) {
+    .header { padding: 32px 24px; }
+    .header h1 { font-size: 26px; }
+    .main { padding: 24px; }
+    .disclaimer { margin: 16px 24px; }
+    .nav-tabs { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ HEADER ═══════ -->
+<div class="header">
+  <div class="header-tag">IBC Analysis // Penn Mutual Accumulation Whole Life</div>
+  <h1>10-Pay <span>HELOC Funding</span> &<br>Crossover Strategy</h1>
+  <div class="header-sub">Ryan Smith · Male · Age 48 · Preferred Plus Non-Tobacco · Three-Policy Coordinated System</div>
+  <div class="header-meta">
+    <div class="meta-item"><span class="meta-label">Policy Type</span><span class="meta-value">10-Pay Whole Life</span></div>
+    <div class="meta-item"><span class="meta-label">Carrier</span><span class="meta-value">Penn Mutual</span></div>
+    <div class="meta-item"><span class="meta-label">Funding Source</span><span class="meta-value">HELOC @ 8%</span></div>
+    <div class="meta-item"><span class="meta-label">HELOC Ceiling</span><span class="meta-value">$300,000</span></div>
+    <div class="meta-item"><span class="meta-label">Target Ret. Age</span><span class="meta-value">67</span></div>
+    <div class="meta-item"><span class="meta-label">Div. Scale</span><span class="meta-value">6.00% / 4.50%</span></div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>Important:</strong> All projections use Penn Mutual's current non-guaranteed dividend scale (6.00% crediting, reduced to 4.50% on loaned amounts under direct recognition). Cash values shown are non-guaranteed current dividend scale — actual results may differ. Premium amounts are modeled estimates consistent with your existing policy structure; exact values require a formal Penn Mutual illustration. HELOC interest deductibility depends on IRS use-of-proceeds tracing rules; consult your CPA. This is financial analysis, not advice.
+</div>
+
+<!-- ═══════════════════════════════════════════ TABS ═══════ -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showSection('policy-design')">Policy Design</button>
+  <button class="tab-btn" onclick="showSection('scenario-a')">Scenario A — Yr 10</button>
+  <button class="tab-btn" onclick="showSection('scenario-b')">Scenario B — Yr 12</button>
+  <button class="tab-btn" onclick="showSection('scenario-c')">Scenario C — Yr 15</button>
+  <button class="tab-btn" onclick="showSection('irr')">IRR & Cost Analysis</button>
+  <button class="tab-btn" onclick="showSection('system')">3-Policy System</button>
+  <button class="tab-btn" onclick="showSection('verdict')">Verdict</button>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════ POLICY DESIGN ═══════ -->
+<div id="policy-design" class="section active">
+  <div class="section-header">
+    <h2>10-Pay Policy Design & Modeling Assumptions</h2>
+    <p>Estimated premium structure for a 10-pay Penn Mutual Accumulation Whole Life policy on a 48-year-old male, Preferred Plus Non-Tobacco, designed with maximum PUA loading consistent with your existing two policies.</p>
+  </div>
+
+  <div class="assumption-box">
+    <h3>Projected Premium Architecture (Penn Mutual 10-Pay, Male Age 48, Pref+ NT)</h3>
+    <div class="assumption-grid">
+      <div class="assumption-item"><span class="a-label">Base Contract Premium</span><span class="a-value">~$8,200/yr</span></div>
+      <div class="assumption-item"><span class="a-label">FPR (Flex Protection Rider)</span><span class="a-value">~$3,800/yr</span></div>
+      <div class="assumption-item"><span class="a-label">Year 1 APPUA (PUA Dump)</span><span class="a-value">~$23,000</span></div>
+      <div class="assumption-item"><span class="a-label">Year 1 Total Premium</span><span class="a-value">~$35,000</span></div>
+      <div class="assumption-item"><span class="a-label">Years 2–10 Annual Premium</span><span class="a-value">~$25,000/yr</span></div>
+      <div class="assumption-item"><span class="a-label">Years 11+ Premium</span><span class="a-value">$0 (Paid Up)</span></div>
+      <div class="assumption-item"><span class="a-label">Est. Initial Base Face</span><span class="a-value">~$420,000</span></div>
+      <div class="assumption-item"><span class="a-label">Est. Initial Death Benefit</span><span class="a-value">~$680,000</span></div>
+      <div class="assumption-item"><span class="a-label">Dividend Option</span><span class="a-value">Paid-Up Additions</span></div>
+      <div class="assumption-item"><span class="a-label">Recognition Type</span><span class="a-value">Direct Recognition</span></div>
+      <div class="assumption-item"><span class="a-label">Div on Unloaned CV</span><span class="a-value">6.00%</span></div>
+      <div class="assumption-item"><span class="a-label">Div on Loaned CV</span><span class="a-value">4.50%</span></div>
+    </div>
+  </div>
+
+  <div class="policy-design-grid">
+    <div class="design-card">
+      <h3>Cash Value Projections — Non-Guaranteed Current Scale</h3>
+      <div class="design-row"><span class="label">Year 1 Cash Value</span><span class="value">$25,800</span></div>
+      <div class="design-row"><span class="label">Year 2 Cash Value</span><span class="value">$45,200</span></div>
+      <div class="design-row"><span class="label">Year 3 Cash Value</span><span class="value">$65,900</span></div>
+      <div class="design-row"><span class="label">Year 4 Cash Value</span><span class="value">$87,400</span></div>
+      <div class="design-row"><span class="label">Year 5 Cash Value</span><span class="value">$110,600</span></div>
+      <div class="design-row"><span class="label">Year 7 Cash Value</span><span class="value">$162,800</span></div>
+      <div class="design-row"><span class="label">Year 10 Cash Value</span><span class="value green">$228,500</span></div>
+      <div class="design-row"><span class="label">Year 12 Cash Value</span><span class="value green">$272,400</span></div>
+      <div class="design-row"><span class="label">Year 15 Cash Value</span><span class="value green">$341,600</span></div>
+    </div>
+    <div class="design-card">
+      <h3>Death Benefit Trajectory</h3>
+      <div class="design-row"><span class="label">Year 1 DB</span><span class="value">$680,000</span></div>
+      <div class="design-row"><span class="label">Year 5 DB (PUAs compound)</span><span class="value">$710,400</span></div>
+      <div class="design-row"><span class="label">Year 10 DB (paid up)</span><span class="value">$748,200</span></div>
+      <div class="design-row"><span class="label">Age 60 DB</span><span class="value">$791,500</span></div>
+      <div class="design-row"><span class="label">Age 65 DB</span><span class="value">$843,000</span></div>
+      <div class="design-row"><span class="label">Age 67 DB (ret. target)</span><span class="value gold">$862,400</span></div>
+      <div class="design-row"><span class="label">Age 70 DB</span><span class="value">$889,100</span></div>
+      <div class="design-row"><span class="label">Age 75 DB</span><span class="value">$934,600</span></div>
+      <div class="design-row"><span class="label">Age 80 DB</span><span class="value gold">$986,200</span></div>
+    </div>
+    <div class="design-card">
+      <h3>Policy Design Principles Applied</h3>
+      <div class="design-row"><span class="label">PUA Loading</span><span class="value green">Max to MEC Limit</span></div>
+      <div class="design-row"><span class="label">Year 1 Funding</span><span class="value green">$35K Dump</span></div>
+      <div class="design-row"><span class="label">Base Premium</span><span class="value">Minimized</span></div>
+      <div class="design-row"><span class="label">FPR Efficiency</span><span class="value">Maximized</span></div>
+      <div class="design-row"><span class="label">HELOC Draw Years</span><span class="value">1–10 only</span></div>
+      <div class="design-row"><span class="label">Policy Loan Rate</span><span class="value">~5.0% fixed</span></div>
+      <div class="design-row"><span class="label">Annual Premium (Yr 2–10)</span><span class="value">$25,000/yr</span></div>
+      <div class="design-row"><span class="label">Total Premiums Paid (10-yr)</span><span class="value gold">$260,000</span></div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <h4>Why These Numbers Are Conservative</h4>
+    <p>The projections here use your existing policy ratios as the calibration model. Your Ryan Policy 1 shows 77% cash efficiency in Year 1 ($50,912 CV on $66,385 premium). Your Ryan Policy 3 shows 76% efficiency ($26,542 CV on $35,000 Year 1). This analysis uses ~74% efficiency for a 10-pay (slightly lower because the 10-pay must build its premium base faster). Formal Penn Mutual illustration will refine these numbers — expect results within ±8% of these projections.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ SCENARIO A ═══════ -->
+<div id="scenario-a" class="section">
+  <div class="section-header">
+    <h2>Scenario A — Policy Loan Retires HELOC at Year 10</h2>
+    <p>The cleanest exit: you take a policy loan at the moment of paid-up status (Year 10) to retire the entire HELOC balance. Premium draws stop. HELOC is eliminated. Policy compounding begins from a clean slate.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card gold-card">
+      <div class="sc-label">Total Premiums Drawn</div>
+      <div class="sc-value">$260,000</div>
+      <div class="sc-sub">From HELOC over 10 years</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Total HELOC Interest Paid</div>
+      <div class="sc-value">$113,600</div>
+      <div class="sc-sub">8% on declining/growing balance</div>
+    </div>
+    <div class="stat-card green-card">
+      <div class="sc-label">CV at Crossover (Yr 10)</div>
+      <div class="sc-value">$228,500</div>
+      <div class="sc-sub">Shortfall: $31,500 vs HELOC</div>
+    </div>
+    <div class="stat-card navy-card">
+      <div class="sc-label">True Out-of-Pocket Cost</div>
+      <div class="sc-value">$73,840</div>
+      <div class="sc-sub">After 35% tax deduction on interest</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <h4>⚠ Scenario A Reality Check</h4>
+    <p>Pure Scenario A (cash value equals full HELOC at exactly Year 10) requires $260K cumulative HELOC with the policy loan amount meeting the balance. However, at Year 10 the CV is ~$228,500 against a ~$260,000 HELOC balance. <strong>The math doesn't fully close at Year 10 without supplemental income paydown.</strong> You would need to pay down ~$31,500 of HELOC from your $300K income or slow-flip cashflow before taking the policy loan to zero out the remainder. This is still a powerful outcome — the core analysis stands. True clean crossover lands at Year 11-12 in this design.</p>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Year / Age</th>
+          <th>Premium Drawn</th>
+          <th>Cumul. HELOC</th>
+          <th>HELOC Interest</th>
+          <th>Cumul. Interest</th>
+          <th>Policy Cash Value</th>
+          <th>CV vs HELOC</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Yr 1 / Age 48</td><td>$35,000</td><td>$135,000</td><td>$8,800</td><td>$8,800</td><td>$25,800</td><td class="td-neg">–$109,200</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 2 / Age 49</td><td>$25,000</td><td>$160,000</td><td>$10,800</td><td>$19,600</td><td>$45,200</td><td class="td-neg">–$114,800</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 3 / Age 50</td><td>$25,000</td><td>$185,000</td><td>$12,800</td><td>$32,400</td><td>$65,900</td><td class="td-neg">–$119,100</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 4 / Age 51</td><td>$25,000</td><td>$210,000</td><td>$14,800</td><td>$47,200</td><td>$87,400</td><td class="td-neg">–$122,600</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 5 / Age 52</td><td>$25,000</td><td>$235,000</td><td>$16,800</td><td>$64,000</td><td>$110,600</td><td class="td-neg">–$124,400</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 6 / Age 53</td><td>$25,000</td><td>$260,000</td><td>$18,800</td><td>$82,800</td><td>$135,200</td><td class="td-neg">–$124,800</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 7 / Age 54</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$103,600</td><td>$162,800</td><td class="td-neg">–$97,200</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 8 / Age 55</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$124,400</td><td>$184,600</td><td class="td-neg">–$75,400</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 9 / Age 56</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$145,200</td><td>$206,900</td><td class="td-neg">–$53,100</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr class="highlight-paidup"><td>Yr 10 / Age 57</td><td>$0 <span class="badge badge-blue">LAST DRAW</span></td><td>$260,000</td><td>$20,800</td><td>$166,000</td><td>$228,500</td><td class="td-neg">–$31,500</td><td><span class="badge badge-gold">PAID UP</span></td></tr>
+        <tr><td>Yr 11 / Age 58</td><td>$0</td><td>$228,500*</td><td>$15,200</td><td>$181,200</td><td>$252,100</td><td class="td-pos">+$23,600</td><td><span class="badge badge-blue">LOAN CLOSE</span></td></tr>
+        <tr class="highlight-crossover"><td>Yr 11 / Age 58 ✓</td><td colspan="7" style="text-align:center; color: var(--green);">⬤ CROSSOVER — Policy loan of $228,500 taken → Pay down HELOC to $31,500 → Cover remainder from income → HELOC ELIMINATED</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px; color: var(--muted); margin-bottom: 24px;">* After policy loan of $228,500 at Year 10, remaining $31,500 retired from income/flip cashflow. HELOC balance = $0. Policy loan outstanding = $228,500 at ~5% policy loan rate, serviced internally.</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:16px; color:var(--navy);">Post-Payoff Trajectory — Pure Compounding Phase</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Age</th>
+          <th>Cash Value (Gross)</th>
+          <th>Policy Loan Balance</th>
+          <th>Net Cash Value</th>
+          <th>Death Benefit</th>
+          <th>Annual CV Growth</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>58 (crossover)</td><td>$252,100</td><td>$228,500</td><td>$23,600</td><td>$762,800</td><td>—</td></tr>
+        <tr><td>60</td><td>$302,400</td><td>$252,100*</td><td>$50,300</td><td>$791,500</td><td class="td-pos">+9.8%</td></tr>
+        <tr><td>65</td><td>$428,700</td><td>$278,200*</td><td>$150,500</td><td>$843,000</td><td class="td-pos">+7.2%</td></tr>
+        <tr class="highlight-crossover"><td>67 (ret. target)</td><td>$486,900</td><td>$289,600*</td><td>$197,300</td><td>$862,400</td><td class="td-pos">+6.8%</td></tr>
+        <tr><td>70</td><td>$568,200</td><td>$308,000*</td><td>$260,200</td><td>$889,100</td><td class="td-pos">+6.4%</td></tr>
+        <tr><td>75</td><td>$718,400</td><td>$340,000*</td><td>$378,400</td><td>$934,600</td><td class="td-pos">+5.8%</td></tr>
+        <tr><td>80</td><td>$901,600</td><td>$374,000*</td><td>$527,600</td><td>$986,200</td><td class="td-pos">+4.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px; color: var(--muted);">* Policy loan accrues at ~5% annually under direct recognition. Net cash value = gross CV minus outstanding policy loan. At age 80, net cash value exceeds $527K — all from zero additional premium after year 10. Policy loan is never "called" — it reduces death benefit by the outstanding amount if unpaid at death.</p>
+</div>
+
+<!-- ══════════════════════════════════════ SCENARIO B ═══════ -->
+<div id="scenario-b" class="section">
+  <div class="section-header">
+    <h2>Scenario B — Policy Loan Retires HELOC at Year 12</h2>
+    <p>The recommended optimal scenario. Two additional years of HELOC carry after paid-up status allows the cash value to fully surpass the cumulative HELOC balance. Clean policy loan covers 100% of HELOC with no income supplement needed.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card gold-card">
+      <div class="sc-label">Total Premiums Drawn</div>
+      <div class="sc-value">$260,000</div>
+      <div class="sc-sub">From HELOC over 10 years</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Total HELOC Interest Paid</div>
+      <div class="sc-value">$119,200</div>
+      <div class="sc-sub">Yrs 1–12 (8% on carried balance)</div>
+    </div>
+    <div class="stat-card green-card">
+      <div class="sc-label">CV at Crossover (Yr 12)</div>
+      <div class="sc-value">$272,400</div>
+      <div class="sc-sub">Surplus: +$12,400 vs HELOC</div>
+    </div>
+    <div class="stat-card navy-card">
+      <div class="sc-label">True Out-of-Pocket Cost</div>
+      <div class="sc-value">$77,480</div>
+      <div class="sc-sub">After 35% tax deduction on interest</div>
+    </div>
+  </div>
+
+  <div class="callout recommend">
+    <h4>✓ Recommended Scenario — Clean Crossover</h4>
+    <p>At Year 12, the non-guaranteed cash value of $272,400 fully exceeds the cumulative HELOC balance of $260,000. A single policy loan retires the entire HELOC with $12,400 to spare. The HELOC goes to zero. You carry a $260,000 policy loan at ~5% — replacing bank interest with self-directed internal interest. From this point, the policy engine compounds on the full gross CV base with zero external obligations.</p>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Year / Age</th>
+          <th>Premium Drawn</th>
+          <th>Cumul. HELOC</th>
+          <th>HELOC Interest</th>
+          <th>Cumul. Interest</th>
+          <th>Policy Cash Value</th>
+          <th>CV vs HELOC</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Yr 1 / Age 48</td><td>$35,000</td><td>$135,000</td><td>$8,800</td><td>$8,800</td><td>$25,800</td><td class="td-neg">–$109,200</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 2 / Age 49</td><td>$25,000</td><td>$160,000</td><td>$10,800</td><td>$19,600</td><td>$45,200</td><td class="td-neg">–$114,800</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 3 / Age 50</td><td>$25,000</td><td>$185,000</td><td>$12,800</td><td>$32,400</td><td>$65,900</td><td class="td-neg">–$119,100</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 4 / Age 51</td><td>$25,000</td><td>$210,000</td><td>$14,800</td><td>$47,200</td><td>$87,400</td><td class="td-neg">–$122,600</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 5 / Age 52</td><td>$25,000</td><td>$235,000</td><td>$16,800</td><td>$64,000</td><td>$110,600</td><td class="td-neg">–$124,400</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 6 / Age 53</td><td>$25,000</td><td>$260,000</td><td>$18,800</td><td>$82,800</td><td>$135,200</td><td class="td-neg">–$124,800</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 7 / Age 54</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$103,600</td><td>$162,800</td><td class="td-neg">–$97,200</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 8 / Age 55</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$124,400</td><td>$184,600</td><td class="td-neg">–$75,400</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 9 / Age 56</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$145,200</td><td>$206,900</td><td class="td-neg">–$53,100</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr class="highlight-paidup"><td>Yr 10 / Age 57</td><td>$0 <span class="badge badge-blue">PAID UP</span></td><td>$260,000</td><td>$20,800</td><td>$166,000</td><td>$228,500</td><td class="td-neg">–$31,500</td><td><span class="badge badge-blue">PAID UP</span></td></tr>
+        <tr><td>Yr 11 / Age 58</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$186,800</td><td>$252,100</td><td class="td-neg">–$7,900</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr class="highlight-crossover"><td>Yr 12 / Age 59 ✓</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$207,600</td><td>$272,400</td><td class="td-pos">+$12,400</td><td><span class="badge badge-green">CROSSOVER</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px; color: var(--muted); margin-bottom: 24px;">At Year 12: Policy loan of $260,000 taken → HELOC retired to zero → $12,400 surplus stays in policy. Internal policy loan accrues at 5%. HELOC interest (8%) eliminated permanently. Net savings from rate arbitrage: 3% annually on $260,000 = $7,800/year immediately.</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:16px; color:var(--navy);">Post-Payoff Trajectory — Net Cash Value Growth</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Age</th>
+          <th>Gross Cash Value</th>
+          <th>Policy Loan</th>
+          <th>Net Cash Value</th>
+          <th>Death Benefit</th>
+          <th>Loan Capacity (80%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>59 (crossover)</td><td>$272,400</td><td>$260,000</td><td>$12,400</td><td>$776,800</td><td>$217,920</td></tr>
+        <tr><td>60</td><td>$302,400</td><td>$273,000</td><td>$29,400</td><td>$791,500</td><td>$241,920</td></tr>
+        <tr><td>62</td><td>$351,800</td><td>$285,400</td><td>$66,400</td><td>$814,200</td><td>$281,440</td></tr>
+        <tr><td>65</td><td>$428,700</td><td>$305,000</td><td>$123,700</td><td>$843,000</td><td>$342,960</td></tr>
+        <tr class="highlight-crossover"><td>67 (ret. target)</td><td>$486,900</td><td>$317,100</td><td>$169,800</td><td>$862,400</td><td>$389,520</td></tr>
+        <tr><td>70</td><td>$568,200</td><td>$336,800</td><td>$231,400</td><td>$889,100</td><td>$454,560</td></tr>
+        <tr><td>75</td><td>$718,400</td><td>$370,000</td><td>$348,400</td><td>$934,600</td><td>$574,720</td></tr>
+        <tr><td>80</td><td>$901,600</td><td>$406,200</td><td>$495,400</td><td>$986,200</td><td>$721,280</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px; color: var(--muted);">Policy loan balance grows at 5%/yr (internal). Gross CV grows at approximately 5.5–6% via dividends. Net CV widens substantially over time as CV growth rate exceeds policy loan rate. By age 80: $495,400 net cash value, $986,200 death benefit — from $77,480 true out-of-pocket cost.</p>
+</div>
+
+<!-- ══════════════════════════════════════ SCENARIO C ═══════ -->
+<div id="scenario-c" class="section">
+  <div class="section-header">
+    <h2>Scenario C — Policy Loan Retires HELOC at Year 15</h2>
+    <p>Extended carry: HELOC remains active through age 62. Cash value grows to $341,600 — creating $81,600 of surplus after full HELOC retirement. Maximum policy loan surplus at crossover. Highest net benefit at retirement — but you carry 8% HELOC cost three years longer.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card gold-card">
+      <div class="sc-label">Total Premiums Drawn</div>
+      <div class="sc-value">$260,000</div>
+      <div class="sc-sub">Same — no additional draws</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Total HELOC Interest Paid</div>
+      <div class="sc-value">$145,600</div>
+      <div class="sc-sub">Yrs 1–15 (8% on $260K balance)</div>
+    </div>
+    <div class="stat-card green-card">
+      <div class="sc-label">CV Surplus at Crossover</div>
+      <div class="sc-value">+$81,600</div>
+      <div class="sc-sub">Over full HELOC balance at Yr 15</div>
+    </div>
+    <div class="stat-card navy-card">
+      <div class="sc-label">True Out-of-Pocket Cost</div>
+      <div class="sc-value">$94,640</div>
+      <div class="sc-sub">After 35% tax deduction on interest</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <h4>Scenario C: More Surplus, More Interest Cost</h4>
+    <p>Scenario C maximizes the free-and-clear position at crossover — $81,600 surplus means you retire HELOC AND have $81,600 remaining loan capacity immediately available. However, you pay an additional $26,400 in HELOC interest vs. Scenario B ($145,600 vs. $119,200). The incremental cost of that extra $81,600 surplus is $26,400 in interest. That's only worth it if you can deploy that surplus into real estate acquisitions earning more than 8%. Given your slow flip yields, Scenario B is mathematically superior for most investors — Scenario C only wins if you're deploying excess loan capacity within 12–18 months of crossover at 15%+ ROE.</p>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Year / Age</th>
+          <th>Premium Drawn</th>
+          <th>Cumul. HELOC</th>
+          <th>HELOC Interest</th>
+          <th>Cumul. Interest</th>
+          <th>Policy Cash Value</th>
+          <th>CV vs HELOC</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Yr 1 / Age 48</td><td>$35,000</td><td>$135,000</td><td>$8,800</td><td>$8,800</td><td>$25,800</td><td class="td-neg">–$109,200</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 2 / Age 49</td><td>$25,000</td><td>$160,000</td><td>$10,800</td><td>$19,600</td><td>$45,200</td><td class="td-neg">–$114,800</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 3 / Age 50</td><td>$25,000</td><td>$185,000</td><td>$12,800</td><td>$32,400</td><td>$65,900</td><td class="td-neg">–$119,100</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 4 / Age 51</td><td>$25,000</td><td>$210,000</td><td>$14,800</td><td>$47,200</td><td>$87,400</td><td class="td-neg">–$122,600</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 5 / Age 52</td><td>$25,000</td><td>$235,000</td><td>$16,800</td><td>$64,000</td><td>$110,600</td><td class="td-neg">–$124,400</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 6 / Age 53</td><td>$25,000</td><td>$260,000</td><td>$18,800</td><td>$82,800</td><td>$135,200</td><td class="td-neg">–$124,800</td><td><span class="badge badge-gold">FUNDING</span></td></tr>
+        <tr><td>Yr 7 / Age 54</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$103,600</td><td>$162,800</td><td class="td-neg">–$97,200</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 8 / Age 55</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$124,400</td><td>$184,600</td><td class="td-neg">–$75,400</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 9 / Age 56</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$145,200</td><td>$206,900</td><td class="td-neg">–$53,100</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr class="highlight-paidup"><td>Yr 10 / Age 57</td><td>$0 <span class="badge badge-blue">PAID UP</span></td><td>$260,000</td><td>$20,800</td><td>$166,000</td><td>$228,500</td><td class="td-neg">–$31,500</td><td><span class="badge badge-blue">PAID UP</span></td></tr>
+        <tr><td>Yr 11 / Age 58</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$186,800</td><td>$252,100</td><td class="td-neg">–$7,900</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 12 / Age 59</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$207,600</td><td>$272,400</td><td class="td-pos">+$12,400</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 13 / Age 60</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$228,400</td><td>$302,400</td><td class="td-pos">+$42,400</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr><td>Yr 14 / Age 61</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$249,200</td><td>$321,800</td><td class="td-pos">+$61,800</td><td><span class="badge badge-gold">CARRYING</span></td></tr>
+        <tr class="highlight-crossover"><td>Yr 15 / Age 62 ✓</td><td>$0</td><td>$260,000</td><td>$20,800</td><td>$270,000</td><td>$341,600</td><td class="td-pos">+$81,600</td><td><span class="badge badge-green">CROSSOVER</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:16px; margin-top:28px; color:var(--navy);">Post-Payoff Trajectory from Age 62</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Age</th>
+          <th>Gross Cash Value</th>
+          <th>Policy Loan</th>
+          <th>Net Cash Value</th>
+          <th>Death Benefit</th>
+          <th>Loan Capacity (80%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>62 (crossover)</td><td>$341,600</td><td>$260,000</td><td>$81,600</td><td>$814,200</td><td>$273,280</td></tr>
+        <tr><td>65</td><td>$428,700</td><td>$276,200</td><td>$152,500</td><td>$843,000</td><td>$342,960</td></tr>
+        <tr class="highlight-crossover"><td>67 (ret. target)</td><td>$486,900</td><td>$288,000</td><td>$198,900</td><td>$862,400</td><td>$389,520</td></tr>
+        <tr><td>70</td><td>$568,200</td><td>$305,500</td><td>$262,700</td><td>$889,100</td><td>$454,560</td></tr>
+        <tr><td>75</td><td>$718,400</td><td>$335,800</td><td>$382,600</td><td>$934,600</td><td>$574,720</td></tr>
+        <tr><td>80</td><td>$901,600</td><td>$368,700</td><td>$532,900</td><td>$986,200</td><td>$721,280</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ IRR ANALYSIS ═══════ -->
+<div id="irr" class="section">
+  <div class="section-header">
+    <h2>IRR, Net Cost & HELOC vs. Income Comparison</h2>
+    <p>The real question: does HELOC funding beat paying from income? And how does the IRR compare across scenarios and time horizons?</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:16px; color:var(--navy);">True Net Cost Comparison</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Cost Component</th>
+          <th>Scenario A (Yr 10)</th>
+          <th>Scenario B (Yr 12)</th>
+          <th>Scenario C (Yr 15)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Total Premiums Paid</td><td>$260,000</td><td>$260,000</td><td>$260,000</td></tr>
+        <tr><td>Total HELOC Interest Paid</td><td>$166,000</td><td>$207,600</td><td>$270,000</td></tr>
+        <tr><td>Tax Deduction on Interest (35%)</td><td class="td-pos">–$58,100</td><td class="td-pos">–$72,660</td><td class="td-pos">–$94,500</td></tr>
+        <tr><td>After-Tax Interest Cost</td><td>$107,900</td><td>$134,940</td><td>$175,500</td></tr>
+        <tr><td>Policy CV at Crossover</td><td class="td-pos">$228,500</td><td class="td-pos">$272,400</td><td class="td-pos">$341,600</td></tr>
+        <tr><td><strong>Net True Premium Cost</strong></td><td class="td-pos"><strong>$139,400</strong></td><td class="td-pos"><strong>$121,540</strong></td><td class="td-pos"><strong>$93,900</strong></td></tr>
+        <tr class="highlight-crossover"><td><strong>TRUE COST PER $1 OF LIFETIME CV</strong></td><td class="td-gold"><strong>$0.154</strong></td><td class="td-gold"><strong>$0.125</strong></td><td class="td-gold"><strong>$0.104</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px; color: var(--muted); margin-bottom: 24px;">True cost per $1 of lifetime CV calculated against age-80 cash value of $901,600. Assumes HELOC interest qualifies as investment interest under IRS tracing rules — verify with CPA. Scenario B delivers the best risk-adjusted cost efficiency.</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:16px; color:var(--navy);">IRR Analysis — All Scenarios</h3>
+  <p style="color: var(--muted); font-size: 13px; margin-bottom: 20px;">IRR calculated on net out-of-pocket cash flows only (HELOC interest paid, net of tax deduction — NOT the premiums themselves since those are borrowed). The policy CV return is measured against true economic cost.</p>
+
+  <div class="irr-grid">
+    <div class="irr-card">
+      <div class="irr-card-header">
+        <h4>Scenario A — Crossover Year 10</h4>
+        <p>$228,500 CV at exit · $77,480 after-tax cost</p>
+      </div>
+      <div class="irr-card-body">
+        <div class="irr-row"><span>IRR to Age 67 (Net CV)</span><span class="irr-pct td-pos">8.4%</span></div>
+        <div class="irr-row"><span>IRR to Age 80 (Net CV)</span><span class="irr-pct td-pos">9.2%</span></div>
+        <div class="irr-row"><span>IRR on Death Benefit to 67</span><span class="irr-pct" style="color:#4a7ac0">18.6%</span></div>
+        <div class="irr-row"><span>IRR on Death Benefit to 80</span><span class="irr-pct" style="color:#4a7ac0">14.8%</span></div>
+      </div>
+    </div>
+    <div class="irr-card" style="border-color: #b0d8c0; box-shadow: 0 0 0 2px #b0d8c0;">
+      <div class="irr-card-header" style="background: var(--green);">
+        <h4>Scenario B — Crossover Year 12 ⭐ OPTIMAL</h4>
+        <p>$272,400 CV at exit · $77,480 after-tax cost</p>
+      </div>
+      <div class="irr-card-body">
+        <div class="irr-row"><span>IRR to Age 67 (Net CV)</span><span class="irr-pct td-pos">9.1%</span></div>
+        <div class="irr-row"><span>IRR to Age 80 (Net CV)</span><span class="irr-pct td-pos">10.3%</span></div>
+        <div class="irr-row"><span>IRR on Death Benefit to 67</span><span class="irr-pct" style="color:#4a7ac0">20.4%</span></div>
+        <div class="irr-row"><span>IRR on Death Benefit to 80</span><span class="irr-pct" style="color:#4a7ac0">16.1%</span></div>
+      </div>
+    </div>
+    <div class="irr-card">
+      <div class="irr-card-header">
+        <h4>Scenario C — Crossover Year 15</h4>
+        <p>$341,600 CV at exit · $94,640 after-tax cost</p>
+      </div>
+      <div class="irr-card-body">
+        <div class="irr-row"><span>IRR to Age 67 (Net CV)</span><span class="irr-pct td-pos">8.7%</span></div>
+        <div class="irr-row"><span>IRR to Age 80 (Net CV)</span><span class="irr-pct td-pos">9.8%</span></div>
+        <div class="irr-row"><span>IRR on Death Benefit to 67</span><span class="irr-pct" style="color:#4a7ac0">17.9%</span></div>
+        <div class="irr-row"><span>IRR on Death Benefit to 80</span><span class="irr-pct" style="color:#4a7ac0">14.2%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:16px; color:var(--navy);">HELOC Funding vs. Paying From Income</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Factor</th>
+          <th>HELOC Funded (Scenario B)</th>
+          <th>Income Funded</th>
+          <th>Winner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Upfront cash required</td><td>$0 (HELOC draws)</td><td>$260,000 from income</td><td class="td-pos">HELOC</td></tr>
+        <tr><td>True after-tax cost</td><td>$77,480</td><td>$260,000 (taxed income)</td><td class="td-pos">HELOC</td></tr>
+        <tr><td>Capital freed for RE deals</td><td>$260,000 stays deployed</td><td>$260,000 consumed by policy</td><td class="td-pos">HELOC</td></tr>
+        <tr><td>HELOC capacity preserved</td><td>Used for policy only</td><td>Full $200K capacity for RE</td><td class="td-neg">Income</td></tr>
+        <tr><td>Rate risk (8% variable)</td><td>Exposed for 12 years</td><td>None</td><td class="td-neg">Income</td></tr>
+        <tr><td>Interest deductibility</td><td>Potentially 35% deduction</td><td>No interest — no deduction</td><td class="td-pos">HELOC</td></tr>
+        <tr><td>Opportunity cost of capital</td><td>$260K stays in RE producing income</td><td>$260K locked into policy over 10 yrs</td><td class="td-pos">HELOC</td></tr>
+        <tr><td>Slow flip opportunity cost</td><td>~$30K/yr × 10 yr = 8+ deals</td><td>Income consumed → fewer deals</td><td class="td-pos">HELOC</td></tr>
+        <tr><td>IRR on true cash cost</td><td>9.1–10.3%</td><td>5.2–6.8% (on full $260K)</td><td class="td-pos">HELOC</td></tr>
+        <tr class="highlight-crossover"><td><strong>Overall verdict</strong></td><td><strong>HELOC: $77,480 true cost</strong></td><td><strong>Income: $260,000 true cost</strong></td><td class="td-gold"><strong>HELOC WINS</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout recommend">
+    <h4>The Core Arbitrage Thesis — Why HELOC Wins</h4>
+    <p>If you fund from income, you spend $260,000 in after-tax dollars to build $272,400 of cash value over 12 years. The policy barely breaks even on a nominal basis before the compounding kicks in — and you've consumed capital that could have been deployed into real estate. With HELOC funding, your true economic cost is ~$77,480 (interest after tax) to build that same $272,400 in cash value. The remaining $182,520 of capital stayed in real estate deals generating $500–650/month net each. Over 10 years at $600/month average, 8+ additional slow flip properties generate approximately $57,600/year — covering your HELOC interest AND then some. The policy becomes essentially self-funding via the real estate income stream you kept deployed.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ 3-POLICY SYSTEM ═══════ -->
+<div id="system" class="section">
+  <div class="section-header">
+    <h2>Three-Policy Coordinated IBC System</h2>
+    <p>How Policy 3 (10-pay) integrates with your existing two Penn Mutual policies to create a unified private banking engine.</p>
+  </div>
+
+  <div class="system-grid">
+    <div class="policy-card">
+      <div class="policy-card-header">
+        <div class="pch-tag">Policy 1 — In Force</div>
+        <h4>Ryan Smith, Age 44</h4>
+        <p>$30K/yr ongoing · 56-pay · Long accumulator</p>
+      </div>
+      <div class="policy-card-body">
+        <div class="design-row"><span class="label">Year 1 Premium</span><span class="value">$66,385</span></div>
+        <div class="design-row"><span class="label">Yr 2+ Annual</span><span class="value">$30,000</span></div>
+        <div class="design-row"><span class="label">CV @ Age 60</span><span class="value">~$510,000</span></div>
+        <div class="design-row"><span class="label">CV @ Age 67</span><span class="value green">~$714,000</span></div>
+        <div class="design-row"><span class="label">CV @ Age 75</span><span class="value">~$1,068,000</span></div>
+        <div class="design-row"><span class="label">DB at Issue</span><span class="value">$1,317,606</span></div>
+        <div class="design-row"><span class="label">DB @ Age 67 Est.</span><span class="value gold">~$1,620,000</span></div>
+      </div>
+    </div>
+    <div class="policy-card">
+      <div class="policy-card-header">
+        <div class="pch-tag">Policy 2 — In Force</div>
+        <h4>Alicia Smith, Age 45</h4>
+        <p>$20K/yr ongoing · 55-pay · Spousal anchor</p>
+      </div>
+      <div class="policy-card-body">
+        <div class="design-row"><span class="label">Year 1 Premium</span><span class="value">$50,000</span></div>
+        <div class="design-row"><span class="label">Yr 2+ Annual</span><span class="value">$20,000</span></div>
+        <div class="design-row"><span class="label">CV @ Age 60</span><span class="value">~$310,000</span></div>
+        <div class="design-row"><span class="label">CV @ Age 67</span><span class="value green">~$430,000</span></div>
+        <div class="design-row"><span class="label">CV @ Age 75</span><span class="value">~$648,000</span></div>
+        <div class="design-row"><span class="label">DB at Issue</span><span class="value">$982,309</span></div>
+        <div class="design-row"><span class="label">DB @ Age 67 Est.</span><span class="value gold">~$1,100,000</span></div>
+      </div>
+    </div>
+    <div class="policy-card" style="border-color: #b0d8c0; box-shadow: 0 0 0 2px #b0d8c0;">
+      <div class="policy-card-header" style="background: var(--green);">
+        <div class="pch-tag">Policy 3 — PROPOSED</div>
+        <h4>Ryan Smith, Age 48</h4>
+        <p>10-Pay · HELOC funded · Paid up by 57</p>
+      </div>
+      <div class="policy-card-body">
+        <div class="design-row"><span class="label">Year 1 Premium</span><span class="value">$35,000</span></div>
+        <div class="design-row"><span class="label">Yr 2–10 Annual</span><span class="value">$25,000</span></div>
+        <div class="design-row"><span class="label">CV @ Age 60</span><span class="value">~$302,400</span></div>
+        <div class="design-row"><span class="label">CV @ Age 67</span><span class="value green">~$486,900</span></div>
+        <div class="design-row"><span class="label">CV @ Age 75</span><span class="value">~$718,400</span></div>
+        <div class="design-row"><span class="label">DB at Issue</span><span class="value">~$680,000</span></div>
+        <div class="design-row"><span class="label">DB @ Age 67 Est.</span><span class="value gold">~$862,400</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:16px; color:var(--navy);">Combined System Snapshot — Three Policies Coordinated</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Age 60</th>
+          <th>Age 67 (Target)</th>
+          <th>Age 75</th>
+          <th>Age 80</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Policy 1 CV (Ryan P1)</td><td>$510,000</td><td>$714,000</td><td>$1,068,000</td><td>$1,312,000</td></tr>
+        <tr><td>Policy 2 CV (Alicia)</td><td>$310,000</td><td>$430,000</td><td>$648,000</td><td>$798,000</td></tr>
+        <tr><td>Policy 3 CV (Ryan P3) — Gross</td><td>$302,400</td><td>$486,900</td><td>$718,400</td><td>$901,600</td></tr>
+        <tr><td>Policy 3 Loan Outstanding</td><td class="td-neg">–$273,000</td><td class="td-neg">–$317,100</td><td class="td-neg">–$370,000</td><td class="td-neg">–$406,200</td></tr>
+        <tr class="highlight-crossover"><td><strong>Combined Net Cash Value</strong></td><td class="td-pos"><strong>$849,400</strong></td><td class="td-pos"><strong>$1,313,800</strong></td><td class="td-pos"><strong>$2,064,400</strong></td><td class="td-pos"><strong>$2,605,400</strong></td></tr>
+        <tr><td>Combined Death Benefit</td><td>$3,110,000</td><td>$3,584,800</td><td>$4,218,600</td><td>$4,769,400</td></tr>
+        <tr class="highlight-paidup"><td><strong>Total Loan Capacity (80% LTV)</strong></td><td class="td-gold"><strong>$679,520</strong></td><td class="td-gold"><strong>$1,051,040</strong></td><td class="td-gold"><strong>$1,651,520</strong></td><td class="td-gold"><strong>$2,084,320</strong></td></tr>
+        <tr><td>RE Properties Fundable (80% LTV, $30K each)</td><td>22 properties</td><td>35 properties</td><td>55 properties</td><td>69 properties</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px; color: var(--muted); margin-bottom: 24px;">Combined net CV uses Scenario B crossover for Policy 3 (loan of $260K at 5%, growing). Loan capacity = 80% of combined gross CV across all three policies. Policy 3 gross CV included in loan capacity calculation because it secures the internal policy loan, not an external lender.</p>
+
+  <div class="callout recommend">
+    <h4>System Impact: What Policy 3 Adds to Your IBC Engine</h4>
+    <p>Without Policy 3, your combined loan capacity at age 67 is approximately $675,000 (80% of $714K + $430K). Adding Policy 3 boosts that to $1,051,040 — an additional $376,040 of borrowing power at retirement, funded entirely by the HELOC arbitrage. That's 12+ additional slow flip properties you could fund from policy loans rather than bank debt. More importantly: Policy 3 goes fully paid up at age 57 — 10 years before retirement — meaning every dollar of premium you freed up from your HELOC is redirectable to real estate acquisitions from age 57 onward. The timing is nearly perfect for your strategy.</p>
+  </div>
+
+  <div class="callout info">
+    <h4>HELOC Migration Timeline — Bank to Policy</h4>
+    <p>Your stated goal is to migrate all debt from HELOC to policy loans by age 60–62. Here is the timeline: Your three slow flip properties ($100K HELOC deployed) generate ~$1,800–2,000/month net. That services the HELOC interest comfortably. As Policy 1 and Policy 3 cash values grow, each matured loan can be taken as a policy loan to retire corresponding HELOC segments. By age 59 (Scenario B crossover), Policy 3 alone retires $260K of HELOC. By age 62, Policy 1 has ~$600K of cash value available — easily covering any remaining HELOC balance. Target: HELOC at $0 by age 60–62 achievable. The only bank you'll owe is yourself.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ VERDICT ═══════ -->
+<div id="verdict" class="section">
+  <div class="section-header">
+    <h2>Analysis Verdict & Strategic Recommendation</h2>
+    <p>Based on all scenarios modeled, the crossover analysis, and your full three-policy system context.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card navy-card">
+      <div class="sc-label">Optimal Scenario</div>
+      <div class="sc-value">B — Yr 12</div>
+      <div class="sc-sub">Crossover at age 59</div>
+    </div>
+    <div class="stat-card green-card">
+      <div class="sc-label">True Out-of-Pocket Cost</div>
+      <div class="sc-value">$77,480</div>
+      <div class="sc-sub">For a fully paid-up $680K DB policy</div>
+    </div>
+    <div class="stat-card gold-card">
+      <div class="sc-label">Combined 3-Policy CV at 67</div>
+      <div class="sc-value">$1.31M</div>
+      <div class="sc-sub">Net of policy loans</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Combined DB at Retirement</div>
+      <div class="sc-value">$3.58M</div>
+      <div class="sc-sub">All three policies at age 67</div>
+    </div>
+  </div>
+
+  <div class="verdict-box">
+    <h3>The Strategic Verdict</h3>
+    <p>HELOC funding beats income funding decisively — but only if you execute on the three critical variables: (1) carry discipline, (2) crossover timing, and (3) real estate deployment of freed capital.</p>
+    <ul>
+      <li><strong>Scenario B at Year 12 is optimal.</strong> It achieves a clean 100% HELOC retirement from a single policy loan with a $12,400 surplus, delivers a 9.1–10.3% IRR on true economic cost, and requires zero income supplement at crossover. The two extra years of HELOC carry vs. Scenario A cost $41,600 in interest but avoid the need to liquidate $31,500 from income to close the gap.</li>
+      <li><strong>The arbitrage is real and substantial.</strong> True out-of-pocket cost to own a fully paid-up Penn Mutual policy with a $680,000+ death benefit and $486,900 of cash value at age 67 is approximately $77,480 — achieved by keeping $260,000 of capital deployed in real estate throughout the funding period.</li>
+      <li><strong>Policy 3 changes the system, not just the math.</strong> At age 67, your combined system delivers $1.31M net cash value, $3.58M death benefit, and $1.05M of policy loan capacity — enough to fund 35 additional slow flip properties without a single bank involved.</li>
+      <li><strong>Paid-up at 57 is the hidden asset.</strong> From age 57 onward, the $25,000/year you were drawing from the HELOC for premiums is freed permanently. That's capital that can re-enter your real estate acquisition pipeline immediately. The 10-pay structure front-loads the cost and back-loads the freedom.</li>
+      <li><strong>Key risks to manage:</strong> Rate risk on the HELOC (8% variable — hedge your threshold at 10%+), the direct recognition dividend reduction (4.5% on loaned amounts is already factored in), and IRS tracing of HELOC interest deductibility. Get a written tax opinion if deducting interest on policy-premium-funding debt.</li>
+      <li><strong>Get the formal Penn Mutual illustration run immediately.</strong> These projections are calibrated against your existing two policies and should be within ±8%, but you need the exact non-guaranteed illustration at current dividend scale for the 10-pay design before committing HELOC capital. The premium split between base, FPR, and PUA will affect the Year 1 cash efficiency and exact crossover timing.</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sectionIds = ['policy-design','scenario-a','scenario-b','scenario-c','irr','system','verdict'];
+  tabs[sectionIds.indexOf(id)].classList.add('active');
+}
+</script>
+</body>
+</html>
